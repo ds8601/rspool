@@ -1,0 +1,6 @@
+[package]
+name = "rspool"
+version = "0.0.1-devel"
+edition = "2024"
+
+[dependencies]
