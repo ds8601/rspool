@@ -4,3 +4,4 @@ version = "0.0.1-devel"
 edition = "2024"
 
 [dependencies]
+rsmediainfo = { version = "0.2.0", default-features = false }

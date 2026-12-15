@@ -9,6 +9,7 @@ use std::io::{self, Write};
 mod mi;
 mod defines;
 use crate::defines::VidFile;
+use crate::mi::{parse_input_mi, show_video_mi};
 
 fn main() {
     {
@@ -17,20 +18,23 @@ fn main() {
         //todo: log
         println!("WARN: Log functionality is missing. To be implemented for M1.");
     }
-    let mut input = VidFile{
-        filename: String::new(),
-    };
+    let mut input = VidFile::create();
     println!("Enter input filename:");
     let _ = io::stdout().flush();
     io::stdin()
         .read_line(&mut input.filename)
         .expect("Read only terminal?");
-    //handle all sorts of drag-and-drop fuckery here
+    let _ = input.fix_path();
     println!("DEBUG: ifn: {}", input.filename);
     match fs::exists(&input.filename) {
         Ok(true) => println!("Path exists, continuing"),
         Ok(false) => println!("doesn't exist, place goto here"),
         Err(_) => println!("Pointed at raw device?"),
     };
-    //mediainfo parsing goes here.
+    parse_input_mi(&mut input);
+    if input.vids.len() == 1 { //this is temporarliy checking for == instead of !=
+        println!("\nSelect your input video track");
+        show_video_mi(input);
+    } 
+   
 }
